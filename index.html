@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tài Xỉu Luxury - Fix Money Logic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="rotate-notice">
+        <div class="phone-icon">↻</div>
+        <p>VUI LÒNG XOAY NGANG ĐIỆN THOẠI</p>
+    </div>
+
+    <div id="giftOverlay" class="fullscreen-fixed">
+        <div class="gift-container">
+            <h1>QUÀ TẶNG TÂN THỦ</h1>
+            <div class="gift-value">100.000<span>VNĐ</span></div>
+            <button class="btn-claim" onclick="closeGift()">NHẬN QUÀ</button>
+        </div>
+    </div>
+
+    <div id="depositOverlay" class="fullscreen-fixed" style="display: none;">
+        <div class="deposit-card">
+            <h2>NẠP TIỀN QR</h2>
+            <div class="qr-placeholder">
+                <img src="download (2).jpg" alt="QR Nạp Tiền">
+            </div>
+            <p class="deposit-note">Quét mã để nạp tiền tự động</p>
+            <button class="btn-claim" onclick="closeDeposit()">ĐÓNG</button>
+        </div>
+    </div>
+
+    <div id="adminPanel" class="admin-box" style="display: none;">
+        <button onclick="setNextResult('TAI')">ÉP TÀI</button>
+        <button onclick="setNextResult('XIU')">ÉP XỈU</button>
+        <button onclick="setNextResult(null)">RANDOM</button>
+    </div>
+
+    <div class="balance-top">VỐN: <span id="balance">0</span> VNĐ <button class="btn-deposit" onclick="openDeposit()">NẠP</button></div>
+
+    <div class="game-wrapper">
+        <div id="topStatus" class="status-text">ĐANG CHỜ...</div>
+
+        <div class="play-table">
+            <div class="bet-zone" id="zone-TAI" onclick="placeBet('TAI')">
+                <div class="huge-txt txt-tai">TÀI</div>
+                <div class="bet-num">CƯỢC: <span id="betTai">0</span></div>
+                <div class="winner-ring"></div>
+            </div>
+
+            <div class="shaker-center">
+                <div class="plate">
+                    <div class="dice-wrapper">
+                        <div class="dice-cube" id="d1" data-val="1"></div>
+                        <div class="dice-cube" id="d2" data-val="1"></div>
+                        <div class="dice-cube" id="d3" data-val="1"></div>
+                    </div>
+                    <div id="bowl" class="heavy-bowl"></div>
+                    <div id="timer-box" class="timer-box"><span id="timer">20</span></div>
+                </div>
+            </div>
+
+            <div class="bet-zone" id="zone-XIU" onclick="placeBet('XIU')">
+                <div class="huge-txt txt-xiu">XỈU</div>
+                <div class="bet-num">CƯỢC: <span id="betXiu">0</span></div>
+                <div class="winner-ring"></div>
+            </div>
+
+            <div class="chip-rack">
+                <div class="chip" onclick="selectChip(1000, this)">1K</div>
+                <div class="chip" onclick="selectChip(10000, this)">10K</div>
+                <div class="chip" onclick="selectChip(100000, this)">100K</div>
+                <div class="chip chip-all" onclick="selectAllIn(this)">ALL</div>
+            </div>
+        </div>
+        
+        <div id="history-dots" class="history-dots"></div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
